@@ -1,0 +1,48 @@
+name: Update data and publish site
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # every day at 10:17 UTC, after the 07:00 ONS and 10:00 Eurostat releases
+  workflow_dispatch:        # adds a "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch the latest figures
+        run: python3 scripts/fetch_data.py
+
+      - name: Save the figures to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || (git commit -m "Update data" && git pull --rebase && git push)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      # Runs last, so the site still publishes when one source is down.
+      # A red cross here means at least one series needs attention.
+      - name: Report any sources that failed
+        run: python3 scripts/fetch_data.py --check
