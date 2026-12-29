@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Across the Channel: UK and euro area economy</title>
+<meta name="description" content="Inflation, growth, jobs, interest rates and the exchange rate for the UK and euro area, updated daily from official sources.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="name">Across the Channel</p>
+  <h1 id="lead">The UK and euro area economies, side by side</h1>
+  <p id="second"></p>
+  <p id="status" role="status">Loading figures</p>
+</header>
+<div class="controls" role="group" aria-label="Period shown in the charts">
+  <button type="button" data-years="2">2 years</button>
+  <button type="button" data-years="5" aria-pressed="true">5 years</button>
+  <button type="button" data-years="10">10 years</button>
+  <button type="button" data-years="0">Since 2000</button>
+</div>
+<main id="indicators"></main>
+<footer>
+  <p>Figures come from the Office for National Statistics, the Bank of England, Eurostat and the European Central Bank. This site is independent of all four.</p>
+  <p>Contains public sector information licensed under the Open Government Licence v3.0.</p>
+  <p><a href="data/indicators.json" download>Download all the data (JSON)</a></p>
+</footer>
+<noscript>This page needs JavaScript to draw the charts.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
